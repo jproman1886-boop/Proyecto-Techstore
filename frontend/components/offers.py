@@ -20,6 +20,8 @@ def offers_banner():
         padding=ft.Padding.only(left=66, right=50),
         content=ft.Row(
             [
+                # Icono del banner de ofertas. Para usar una imagen, sustitúyelo por
+                # ft.Image(src="images/mi_imagen.png", width=46, height=46)
                 ft.Icon(ft.Icons.LOCAL_OFFER_OUTLINED, color=t.CYAN, size=46),
                 ft.Container(width=8),
                 label("Ofertas de la semana", 32, t.MONT_XBOLD, t.WHITE),

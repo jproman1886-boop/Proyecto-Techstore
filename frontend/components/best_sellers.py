@@ -3,8 +3,16 @@
 import flet as ft
 
 from frontend import theme as t
+from frontend.catalogo import CATALOGO_PRODUCTOS
 from frontend.components.common import fake_button, label, product_image
-from frontend.data import PRODUCTS
+
+# Tarjetas por fila en "Más vendidos". Con 4 se conserva el tamaño original.
+PRODUCTOS_POR_FILA = 4
+
+
+def _formato_precio(precio):
+    """Convierte 16999 en "$16,999 MXN"."""
+    return f"${precio:,} MXN"
 
 
 def _section_title(text):
@@ -28,13 +36,14 @@ def _rating(rating, reviews):
 
 
 def _product_card(product):
+    """Tarjeta de un producto. Los datos vienen de frontend/catalogo.py."""
     info = ft.Column(
         [
-            label(product["name"], 16, t.NUNITO_XBOLD, t.TEXT_PRIMARY,
+            label(product["nombre"], 16, t.NUNITO_XBOLD, t.TEXT_PRIMARY,
                   max_lines=2, style=ft.TextStyle(height=1.2, letter_spacing=-0.2)),
-            _rating(product["rating"], product["reviews"]),
+            _rating(product["calificacion"], product["resenas"]),
             ft.Container(height=2),
-            label(product["price"], 21, t.MONT_XBOLD, t.PRICE),
+            label(_formato_precio(product["precio"]), 21, t.MONT_XBOLD, t.PRICE),
             ft.Container(height=4),
             fake_button(
                 "Agregar al carrito", font=t.NUNITO_SEMIBOLD, size=15,
@@ -62,7 +71,8 @@ def _product_card(product):
                 ft.Container(
                     width=160,
                     alignment=ft.Alignment.CENTER,
-                    content=product_image(product["image"], 160, 150),
+                    # Imagen del producto: se cambia en "imagen" de frontend/catalogo.py
+                    content=product_image(product["imagen"], 160, 150),
                 ),
                 info,
             ],
@@ -73,10 +83,16 @@ def _product_card(product):
 
 
 def best_sellers():
+    destacados = [p for p in CATALOGO_PRODUCTOS if p["destacado"]]
+    filas = []
+    for inicio in range(0, len(destacados), PRODUCTOS_POR_FILA):
+        grupo = destacados[inicio:inicio + PRODUCTOS_POR_FILA]
+        tarjetas = [_product_card(p) for p in grupo]
+        # Huecos vacíos para que una fila incompleta mantenga el ancho de las tarjetas
+        tarjetas += [ft.Container(expand=1)
+                     for _ in range(PRODUCTOS_POR_FILA - len(grupo))]
+        filas.append(ft.Row(tarjetas, spacing=16))
     return ft.Column(
-        [
-            _section_title("Más vendidos"),
-            ft.Row([_product_card(p) for p in PRODUCTS], spacing=16),
-        ],
+        [_section_title("Más vendidos"), *filas],
         spacing=14,
     )

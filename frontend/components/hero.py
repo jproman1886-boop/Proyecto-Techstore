@@ -64,6 +64,8 @@ def hero():
         ),
     )
 
+    # Imagen del banner principal: cambia "images/hero.png" por otra ruta dentro
+    # de assets/. Si cambia la proporción, ajusta HERO_IMAGE_WIDTH.
     image = ft.Container(
         right=0, top=0, bottom=0,
         content=fade(

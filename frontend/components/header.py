@@ -38,9 +38,10 @@ def announcement_bar():
 def _logo():
     return ft.Row(
         [
+            # Logotipo: cambia src por la ruta de otra imagen dentro de assets/
             ft.Image(src="images/logo_t.png", width=48, height=44,
                      fit=ft.BoxFit.CONTAIN),
-            label("TechStore", 37, t.MONT_BOLD, t.WHITE),
+            label("TechStore", 37, t.MONT_BOLD, t.WHITE),  # nombre de la tienda
         ],
         spacing=10,
         tight=True,

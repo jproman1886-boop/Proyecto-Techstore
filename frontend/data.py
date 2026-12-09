@@ -2,6 +2,8 @@
 
 NAV_ITEMS = ["Laptops", "Smartphones", "Audio", "Accesorios"]
 
+# Banners secundarios (tarjetas de categoría): cambia "image" por la ruta de
+# otra imagen dentro de assets/ (PNG, JPG, WebP o SVG).
 CATEGORIES = [
     {"name": "Laptops", "image": "images/cat_laptops.png",
      "colors": ["#DCD2FD", "#F1ECFE"]},
@@ -13,16 +15,7 @@ CATEGORIES = [
      "colors": ["#E5EAFB", "#F4EFFE"]},
 ]
 
-PRODUCTS = [
-    {"name": "Laptop TechBook 14”", "rating": "4.8", "reviews": 324,
-     "price": "$16,999 MXN", "image": "images/prod_laptop.png"},
-    {"name": "Smartphone TechPhone 128 GB", "rating": "4.7", "reviews": 519,
-     "price": "$8,499 MXN", "image": "images/prod_phone.png"},
-    {"name": "Audífonos TechSound Pro", "rating": "4.8", "reviews": 287,
-     "price": "$2,799 MXN", "image": "images/prod_headphones.png"},
-    {"name": "Smartwatch TechWatch", "rating": "4.7", "reviews": 631,
-     "price": "$1,999 MXN", "image": "images/prod_watch.png"},
-]
+# Los productos están en frontend/catalogo.py (CATALOGO_PRODUCTOS).
 
 BENEFITS = [
     {"icon": "LOCAL_SHIPPING_OUTLINED", "title": "Envío gratis",
